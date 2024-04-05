@@ -10,6 +10,5 @@ ZTM的核心初创团队来自Flomesh和W3IF社区，如下几个场景和需求
 
 # Background
 
-在今天，我们大多数人在大多数时候使用的网络是IP网络。IP网络在设计之初是面向“环境充分可信”的，任何一个接入网络的设备都有自己独立的IP，访问控制是基于IP和端口的。随着IP网络高速发展，无论在Internet还是局域网，其规模和可信环境都发生了巨大的变化，除了基于IP、端口的访问控制，更多的访问控制方案和工具被开发出来。同时随着网络拓扑的复杂性增加，基于 **边界访问控制** 的模型变得异常复杂，作为一个例子，用户从自己手机访问gmail服务的时候，需要穿透层层叠叠的网络边界，这些边界的访问控制策略高度动态，复杂且难于管理。针对这种情况，行业提出了Zero Trust的概念。正是在Zero Trust的理念下，Flomesh参考<BeyondCorp: The Access Proxy(https://research.google/pubs/beyondcorp-the-access-proxy/)> 开发了可编程代理Pipy(https://github.com/flomesh-io/pipy) 。
-
+* 我们需要降低网络复杂度，提高网络安全。在今天，我们大多数人在大多数时候使用的网络是IP网络。IP网络在设计之初是面向“环境充分可信”的，任何一个接入网络的设备都有自己独立的IP，访问控制是基于IP和端口的。随着IP网络高速发展，无论在Internet还是局域网，其规模和可信环境都发生了巨大的变化，除了基于IP、端口的访问控制，更多的访问控制方案和工具被开发出来。同时随着网络拓扑的复杂性增加，基于 **边界访问控制** 的模型变得异常复杂，作为一个例子，用户从自己手机访问gmail服务的时候，需要穿透层层叠叠的网络边界，这些边界的访问控制策略高度动态，复杂且难于管理。针对这种情况，行业提出了Zero Trust的概念。正是在Zero Trust的理念下，Flomesh参考<BeyondCorp: The Access Proxy(https://research.google/pubs/beyondcorp-the-access-proxy/)> 开发了可编程代理Pipy(https://github.com/flomesh-io/pipy) 。
 Pipy作为 ***访问代理*** 是构建ZTN数据平面的 **原子** ，基于这些 **原子** ，我们需要一个完整的网络平面，包括了对这些访问代理的管理和网络策略的管理，即控制平面。ZTM就是这个控制平面。 
