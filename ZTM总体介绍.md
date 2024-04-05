@@ -3,14 +3,14 @@
 ZTM是 ***基于HTTP2隧道*** 的 ***去中心化*** 的、***面向Web3*** 的开源 ***网络基础设施*** 软件。ZTM可以运行在任意的现存IP网络之上，包括但不限于局域网、互联网、容器网络等。ZTM为构建和使用 ***去中心化应用*** 提供了必要的网络基础，包括网络联通性、基于端口的访问控制、mTLS加密的网络通道、基于证书的身份识别与访问控制、负载均衡等基础网络及安全能力。基于ZTM可以构建多种适用于个人用户、中小团体、企业组织等安全的网络方案，如：
 
 * 适用于个人用户的内网穿透工具，使用户可以在办公室网络访问家里计算机上文件
-* 构建类似ipfs(https://ipfs.tech/)的内容分享网络，在朋友之间分享网页、视频、图片等，无需依赖 ***互联网巨头控制的*** 社交网络平台，保证内容在群体内的私密性同时保障作品的所有权
+* 构建类似ipfs(https://ipfs.tech/) 的内容分享网络，在朋友之间分享网页、视频、图片等，无需依赖 ***互联网巨头控制的*** 社交网络平台，保证内容在群体内的私密性同时保障作品的所有权
 * 构建私密的聊天、语音、视频会议工具，避免因为使用SaaS类工具(如Webex)带来的隐私泄露风险，提供更为主动、更加可管理的隐私保护能力
 * 构建类似cloudflare one的SASE但是私有化的方案，提供类似cloudflare tunnel、cloudflare access能力，并且该方案的部署是私有的，不依赖于cloud flare的网络与运营
-* 构建类似zerotier(https://www.zerotier.com/)和tailscale(https://tailscale.com/)的组网方案。区别在于ZTM运行在七层网络，并不需要在设备中构建虚拟网卡、调整路由、配置防火墙策略等，因此不需要系统特权、无侵入、简单并且更安全。同时，ZTM只提供构建类似网络所需的技术组件和方案，ZTM团队并不实际拥有、控制和运营该网络
+* 构建类似zerotier(https://www.zerotier.com/) 和tailscale(https://tailscale.com/) 的组网方案。区别在于ZTM运行在七层网络，并不需要在设备中构建虚拟网卡、调整路由、配置防火墙策略等，因此不需要系统特权、无侵入、简单并且更安全。同时，ZTM只提供构建类似网络所需的技术组件和方案，ZTM团队并不实际拥有、控制和运营该网络
 
 ## ZTM 的特征
 
-* ZTM是 ***可编程*** 的。ZTM以Pipy(https://github.com/flomesh-io/pipy)为基础构建数据平面和控制平面，采用PipyJS(https://github.com/flomesh-io/pipy?tab=readme-ov-file#programmable)开发，采用Apache2 License分发。Pipy的可编程特性使能ZTM成为 ***可编程网络***。基于PipyJS，用户可以快速的定制访问控制策略、内容缓存策略、安全威胁识别等功能和能力，***可编程*** 和 ***可扩展*** 是ZMT的重要特征。
+* ZTM是 ***可编程*** 的。ZTM以Pipy(https://github.com/flomesh-io/pipy) 为基础构建数据平面和控制平面，采用PipyJS(https://github.com/flomesh-io/pipy?tab=readme-ov-file#programmable) 开发，采用Apache2 License分发。Pipy的可编程特性使能ZTM成为 ***可编程网络***。基于PipyJS，用户可以快速的定制访问控制策略、内容缓存策略、安全威胁识别等功能和能力，***可编程*** 和 ***可扩展*** 是ZMT的重要特征。
 
 * ZTM是 ***高性能*** 的。ZTM数据平面使用高性能网络代理Pipy，并采用基于HTTP2的网络连接，充分利用了HTTP2的多路复用能力。在多数情况下，相比传统的网络方案（如 **防火墙+反向代理+WAF** ），ZTM可以有效的降低因为需要跨越多种网络边界而带来的性能开销。ZTM为用户带来更快的网络体验。
 
