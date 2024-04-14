@@ -1,0 +1,1 @@
+* Connect to a mesh: curl -i http://localhost:6666/api/meshes/sweden -X POST -H 'Content-Type: application/json' --data-raw '{"agent":{"name":"aws","certificate":"aaa","privateKey":"sss"},"bootstraps":["127.0.0.1:8443"]}'
