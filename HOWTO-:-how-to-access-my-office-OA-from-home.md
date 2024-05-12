@@ -6,9 +6,8 @@
 ### 综述
 这个方案和https://github.com/flomesh-io/ztm/wiki/HOWTO:-How-to-access-my-home-Linux-from-office-macOS-by-ztm%3F 有相似之处，但是差异主要在于这个场景使用的是https服务，而且使用域名访问。大多数使用域名访问的应用，比如OA，都会有CORS限制，并且通常都会有一些基于域名的自动跳转，比如SSO。这些因素导致不能简单的采用“端口映射”的方式。常见的方式是这样的：在应用侧部署一个socks代理，然后在客户端采用支持“Proxy DNS”的浏览器，比如firefox；然后把这个socks代理的端口使用ztm映射到客户端。拓扑是这样的：
 
-~~~txt
- home Firefox(set socks to 127.0.0.1:19090) --> ZTM Agent-home(Port=19090, map to agent-office socks service) --> ZTM Hub(on aws ec2) <-- ZTM Agent-office(socks server on 9090 and export to ZTM)
-~~~
+
+<img width="1211" alt="拓扑" src="https://github.com/flomesh-io/ztm-draft/assets/22153456/c3fac754-c6fe-4a32-b1d3-4de87fbc6130">
 
 在办公室运行socks服务有很多方式，比如运行squid，但是这里有更简单的办法，ztm构建在pipy之上，pipy就支持socks协议，因此可以在办公室电脑用以下脚本启动一个最简单的socks代理：
 ~~~JavaScript
@@ -16,7 +15,11 @@ var $target
 
 pipy.listen(9090, $=>$
   .acceptSOCKS(
-    function (req) {
+<img width="1211" alt="截屏2024-05-12 20 26 19" src="https://github.com/flomesh-io/ztm-draft/assets/22153456/870067cf-8488-4411-8921-ec5c221d6faa">
+
+    function (re
+<img width="1211" alt="截屏2024-05-12 20 26 19" src="https://github.com/flomesh-io/ztm-draft/assets/22153456/8487562e-4e10-4862-8fce-78c993ec2489">
+q) {
       $target = `${req.domain}:${req.port}`
       println($target)
       return true
