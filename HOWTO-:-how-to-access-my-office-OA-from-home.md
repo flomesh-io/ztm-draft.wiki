@@ -1,6 +1,6 @@
 ## 问题描述：
 
-我在办公室电脑可以访问公司内部的OA系统，OA系统使用内部域名访问 https://oa.abc-company.internal。怎样配置ztm使得我在家里可以访问OA？
+我在办公室电脑可以访问公司内部的OA系统，OA系统使用内部域名访问 https://oa.abc-company.internal 。怎样配置ztm使得我在家里可以访问OA？
 ## 方法：
 
 ### 综述
