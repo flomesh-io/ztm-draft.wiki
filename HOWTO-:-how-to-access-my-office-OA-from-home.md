@@ -15,11 +15,7 @@ var $target
 
 pipy.listen(9090, $=>$
   .acceptSOCKS(
-<img width="1211" alt="截屏2024-05-12 20 26 19" src="https://github.com/flomesh-io/ztm-draft/assets/22153456/870067cf-8488-4411-8921-ec5c221d6faa">
-
-    function (re
-<img width="1211" alt="截屏2024-05-12 20 26 19" src="https://github.com/flomesh-io/ztm-draft/assets/22153456/8487562e-4e10-4862-8fce-78c993ec2489">
-q) {
+    function (req) {
       $target = `${req.domain}:${req.port}`
       println($target)
       return true
