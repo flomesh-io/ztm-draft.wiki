@@ -72,7 +72,7 @@ admin@ip-172-31-26-200:~$ ztm invite home-agent --bootstrap demo.icurl.io:8888 >
 admin@ip-172-31-26-200:~$ ztm invite office-agent --bootstrap demo.icurl.io:8888 > office-agent.json
 ~~~
 
-7. 下载 home-agent.json 到家里主机上，并在家里主机上启动 ztm agent 和导入这个json。ztm 可执行文件是跨系统的，因此可以在linux / windows / macOS 上运行ztm agent，命令是完全一样的。我的主机是 macOS 
+7. 下载 home-agent.json 到家里主机上，并在家里主机上启动 ztm agent 和导入这个json。ztm 是跨系统的，因此可以在linux / windows / macOS 上运行ztm agent，命令是完全一样的。我的主机是 macOS 
 ~~~bash
 caishu@caishu-macair4 ztm % ztm run agent &
 caishu@caishu-macair4 ztm % ztm join demo-icurl --as home-agent --permit home-agent.json
