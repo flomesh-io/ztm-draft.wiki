@@ -1,10 +1,10 @@
-** 概述
+##  概述
 
 中小组织和家庭网络里有很多局域网的WEB应用，比如家庭路由器WEB管理控制台，小企业使用的redmine项目管理软件等。这些软件设计初衷是在安全可控的局域网内使用。但很多时候我们需要在局域网之外，通过互联网来访问这些WEB应用。对于这种场景，大企业通常会采用VPN叠加一些安全设备来解决这个问题，包括建设vpn系统，部署防火墙，WAF，IPS等。对于中小组织和家庭用户，这种方案不仅成本高，而且管理运维复杂，需要专业人员和服务。针对这种情况，ZTM提供ztapp软件，ztapp提供安全、高效、简单易用的内网WEB应用访问能力。
 
 ztapp在ztm网络基础上，提供了内置的客户端浏览器和简化的配置管理。该客户端一方面简化了接入和使用ztm的方式，一方面提供了最简且有效的浏览器能力。用户在ztapp客户端上，导入预先配置的“应用”定义文件，就可以通过互联网远程访问内网里的WEB应用。一起看个例子。这个例子中，运行于组织内部的chatgpt被注册成一个ztapp上的app，用户在ztapp客户端上通过导入app定义文件chatgpt.json后，就可以通过互联网在任意位置访问该内网chatgpt。
 
-** 演示过程
+## 演示过程
 1. 下载ztapp。这里我们使用M1的MacBook，目前我们把ztapp作为一个ztm的fork，在ztapp成熟后会合并到ztm中。下载链接是：https://github.com/flomesh-io/ztapp/releases/download/pre-release/ztapp-0.0.3.1-macos-aa64.dmg
 
 2. 安装后启动ztapp。如果遇到如下图的错误:
@@ -27,7 +27,7 @@ sudo xattr -rd com.apple.quarantine /Applications/ZTAPP.app
 
 在用户侧，所有的操作就是这些了～
 
-** 管理员操作
+## 管理员操作
 在管理员侧，需要部署ztm hub，在内网注册chatgpt作为一个“服务”，并且为用户生成这个chatgpt.json的配置文件用于导入app。这里解释一下chatgpt.json文件，这个文件非常简单，内容如下：
 ~~~json
 {
@@ -55,7 +55,7 @@ sudo xattr -rd com.apple.quarantine /Applications/ZTAPP.app
 7. service。该参数表示把ztm上的这个service映射到本地
 8. endpoint。该参数是service提供者的endpoint
 
-** 总结
+## 总结
 通过引入ztapp，最重要的是在ztm基础上引入了两个能力：
 1. app.json，应用配置文件。这个配置文件的引入，简化了ztm的客户端配置过程
 2. 客户端内置浏览器。通过引入内置浏览器，用户通过内置浏览器访问ztapp，因此具有更好安全性和用户体验。当用户使用系统浏览器访问应用时候，通常系统浏览器会带有额外的行为，如一些特定插件访问特定的地址，这些操作往往是信息泄漏的源头。并且不同的用户在不同系统上，可能会使用不同品牌和版本的浏览器访问应用，针对这些差异化的兼容工作往往并不轻松。
