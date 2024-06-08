@@ -8,6 +8,7 @@ ztapp在ztm网络基础上，提供了内置的客户端浏览器和简化的配
 1. 下载ztapp。这里我们使用M1的MacBook，目前我们把ztapp作为一个ztm的fork，在ztapp成熟后会合并到ztm中。下载链接是：https://github.com/flomesh-io/ztapp/releases/download/pre-release/ztapp-0.0.3.1-macos-aa64.dmg
 
 2. 安装后启动ztapp。如果遇到如下图的错误:
+
 ![ztapp-start-error](https://github.com/flomesh-io/ztm-draft/assets/22153456/f141b825-7e67-46f6-aea2-f26a85bdb49b)
 
 可以执行这个命令：
@@ -17,12 +18,15 @@ sudo xattr -rd com.apple.quarantine /Applications/ZTAPP.app
 ~~~
 
 3. 启动后的ztapp如图所示：
+
 ![ztapp-step1](https://github.com/flomesh-io/ztm-draft/assets/22153456/08892209-a2e7-49a2-b081-7a98b280c64d)
 
 4. 点击图中的加号，选择需要导入的app配置文件，在这个例子中就是chatgpt.json。这个文件由管理员生成，其格式也非常简单，我们在附录里会介绍这个配置文件。导入后界面是这样的：
+
 ![ztapp-step2](https://github.com/flomesh-io/ztm-draft/assets/22153456/34169a2a-00fd-4c21-bffc-9765f3faf734)
 
 5. 到这里，'chatgpt' app就安装成功了。点击ChatGPT图标，就启动了该应用，显示如下：
+
 ![ztapp-step3](https://github.com/flomesh-io/ztm-draft/assets/22153456/299ac753-977a-492f-b4c4-777ac294d731)
 
 在用户侧，所有的操作就是这些了～
