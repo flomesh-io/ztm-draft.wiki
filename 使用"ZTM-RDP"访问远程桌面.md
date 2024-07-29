@@ -60,4 +60,15 @@ root@ip-172-31-43-150:~# cat .ztm/ztm-permit.json
 
 ## 4. 配置ZTM 隧道用于RDP连接
 
+接下来我们在ZTM配置一个隧道。建立隧道后的两个端点（EP）就可以跨越互联网进行通信，而不需要两个EP之间有直接的网络连接。如下的操作都是在macOS上。在浏览器访问 http://127.0.0.1:7777/ ，这个地址是ztm提供的服务，在左侧菜单选择"Apps"菜单，然后点击"Tunnel"图标，如图：
+
+![10](https://github.com/user-attachments/assets/3f7a2496-29ba-4874-8611-01ebc80ff2ae)
+
+在Tunnel页面右上角，点击"+"，创建一个Tunnel。如图：
+
+![11](https://github.com/user-attachments/assets/885ed40b-ef6d-4a44-902b-16bbc22bb7be)
+
+
+
+
 ## 5. 验证连接
