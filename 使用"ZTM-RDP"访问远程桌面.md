@@ -33,8 +33,30 @@ root@ip-172-31-43-150:~# cat .ztm/ztm-permit.json
 
 ## 2. 安装macOS ZTM
 
+在ztm 的release页面下载macOS对应的dmg文件，注意适配m1处理器或者x86处理器。比如我使用的是macair m1，所以下载这个：https://github.com/flomesh-io/ztm/releases/download/v0.1.0/ztm-app-v0.1.0-macos-arm64.dmg 。注意扩展名为.dmg的是面向图形界面用户的，扩展名为.tar.gz 是面向命令行用户的，他们的功能没有差异，用户体验上有所差异。安装后运行，如下图：
+
+![4](https://github.com/user-attachments/assets/16b3aae1-ed4b-4965-9060-6154fa995aec)
+
+点击加号，选择“Join Mesh”；在弹出的窗口点击右上角的"+ Join"按钮，如图：
+
+![5](https://github.com/user-attachments/assets/d3449afa-1753-488d-8423-6051679cee12)
+
+在添加页面中填写“Mesh Name”，这个随便填写即可。填写“Join As”，这个也是随便填写，用于标识本地所在的节点。在右侧"Permit"的位置，点击铅笔图标，输入#1.6步拷贝的ztm-permit.json的内容。填写后点击"Save"。如下图：
+
+![6](https://github.com/user-attachments/assets/64218b01-59e2-4584-a067-3bd65cd155d7)
+
+保存后，会在Mesh列表页显示Mesh状态是Connected，如图：
+
+![7](https://github.com/user-attachments/assets/a0c15e82-e15d-4fc8-9b80-1c07e9433f4b)
+
+注意"Hubs"的位置会显示一个数字，"1"表示有一个终端（EP=EndPoint）连接到了这个Hub。
+
 
 ## 3. 安装Windows ZTM
+
+和安装macOS ZTM非常类似，安装windows ZTM过程简单而且直接。安装启动后，添加mesh即可。添加成功后，点击左侧Endpoints有看到两个EP连接到了Hub，如图：
+
+![8](https://github.com/user-attachments/assets/5c17f0ed-36a7-4e54-b105-16891ed2dc2f)
 
 ## 4. 配置ZTM 隧道用于RDP连接
 
