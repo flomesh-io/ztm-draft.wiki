@@ -68,7 +68,17 @@ root@ip-172-31-43-150:~# cat .ztm/ztm-permit.json
 
 ![11](https://github.com/user-attachments/assets/885ed40b-ef6d-4a44-902b-16bbc22bb7be)
 
+如下图创建隧道：
 
+![12](https://github.com/user-attachments/assets/8366021e-b5fb-4159-b1db-5f497680b535)
+
+在ZTM中，“隧道”是一个核心的网络能力。这里详细介绍一下ZTM中“隧道”以及用处和用法。
+
+在常规的IP网络中，如果需要从A到B建立一个网络连接，那么需要有从A到B的路由，同时B监听在某个端口。这个时候我们称为“A到B路由可达”。在真实的世界里，这种“路由可达”并不总是一个容易的事情，比如在该例子中，从咖啡店的WIFI网络到家里桌面电脑，往往是“路由不可达”的。ZTM的核心功能之一就是解决这个“路由不可达”但仍然需要“互相访问”的问题，也就是ZTM Tunnel。
+
+![13](https://github.com/user-attachments/assets/1a93889f-22bb-4c40-90de-091ec498d526)
+
+![14](https://github.com/user-attachments/assets/d5b70ebc-a501-4f10-8fd3-6c0914dcdedf)
 
 
 ## 5. 验证连接
