@@ -92,7 +92,9 @@ root@ip-172-31-43-150:~# cat .ztm/ztm-permit.json
 
 ![13](https://github.com/user-attachments/assets/1a93889f-22bb-4c40-90de-091ec498d526)
 
-![14](https://github.com/user-attachments/assets/d5b70ebc-a501-4f10-8fd3-6c0914dcdedf)
-
-
 ## 5. 验证连接
+
+此时，我们在Macair上使用RDP客户端工具，连接127.0.0.1:3390就可以通过ZTM Tunnel连接到办公室桌面电脑的win RDP上了～如图是我使用的RDP客户端工具的配置：
+
+![14](https://github.com/user-attachments/assets/c7b31a89-911e-41bf-9a47-57095f8cf1eb)
+
