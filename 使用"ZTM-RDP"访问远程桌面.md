@@ -1,6 +1,6 @@
-RDP (Remote Desktop Protocol https://en.wikipedia.org/wiki/Remote_Desktop_Protocol) 是微软开发的远程桌面共享软件，是windows自带的远程桌面工具。RDP默认通过3389端口通讯，但是要求客户端和服务端之间直接连接。通过使用ZTM，RDP客户端和服务端可以在没有直接网络的情况下进行连接，比如出差时使用酒店wifi访问家里的windows桌面电脑。“ZTM+RDP”的方案可以用于替代TeamView、ToDesk、向日葵等远程访问工具，该方案最大优势是安全及隐私保护。TeamView/ToDesk/向日葵等都需要用户注册并使用其SAAS服务，RPD客户端和服务端通信会经过这些SAAS服务器，存在信息泄漏可能。"ZTM+RDP" 方案完全运行在用户自己控制环境中，包括中转服务器（运行ZTM Hub）也是用户自己管理并只有自己拥有访问权，极大保护了用户隐私，提供了更高的安全能力。
+RDP (Remote Desktop Protocol https://en.wikipedia.org/wiki/Remote_Desktop_Protocol) 是微软开发的远程桌面共享软件，是windows自带的远程桌面工具。RDP默认通过3389端口通讯，但是要求客户端和服务端之间直接连接。通过使用ZTM，RDP客户端和服务端可以在没有直接网络的情况下进行连接，比如出差时使用酒店wifi访问办公室的windows桌面电脑。“ZTM+RDP”的方案可以用于替代TeamView、ToDesk、向日葵等远程访问工具，该方案最大优势是安全及隐私保护。TeamView/ToDesk/向日葵等都需要用户注册并使用其SAAS服务，RPD客户端和服务端通信会经过这些SAAS服务器，存在信息泄漏可能。"ZTM+RDP" 方案完全运行在用户自己控制环境中，包括中转服务器（运行ZTM Hub）也是用户自己管理并只有自己拥有访问权，极大保护了用户隐私，提供了更高的安全能力。
 
-本文介绍和演示如下使用场景：在咖啡厅wifi环境下使用macOS的ZTM客户端，通过ZTM远程访问家里的windows桌面电脑RDP。在自己构建ZTM环境时，我们采用aws上的ZTM AMI，一键完成ZTM Hub的部署。过程如下：
+本文介绍和演示如下使用场景：在咖啡厅wifi环境下使用macOS的ZTM客户端，通过ZTM远程访问办公室的windows桌面电脑RDP。在自己构建ZTM环境时，我们采用aws上的ZTM AMI，一键完成ZTM Hub的部署。过程如下：
 * 在aws使用AMI部署ZTM Hub
 * 在MacOS安装ZTM，并连接到ZTM Hub
 * 在Windows安装ZTM，并连接到ZTM Hub
@@ -72,9 +72,23 @@ root@ip-172-31-43-150:~# cat .ztm/ztm-permit.json
 
 ![12](https://github.com/user-attachments/assets/8366021e-b5fb-4159-b1db-5f497680b535)
 
-在ZTM中，“隧道”是一个核心的网络能力。这里详细介绍一下ZTM中“隧道”以及用处和用法。
+在ZTM中，“隧道”是一个核心的网络能力。这里详细介绍一下ZTM中“隧道”以及用处和配置。
 
-在常规的IP网络中，如果需要从A到B建立一个网络连接，那么需要有从A到B的路由，同时B监听在某个端口。这个时候我们称为“A到B路由可达”。在真实的世界里，这种“路由可达”并不总是一个容易的事情，比如在该例子中，从咖啡店的WIFI网络到家里桌面电脑，往往是“路由不可达”的。ZTM的核心功能之一就是解决这个“路由不可达”但仍然需要“互相访问”的问题，也就是ZTM Tunnel。
+在常规的IP网络中，如果需要从A到B建立一个网络连接，那么需要有从A到B的路由，同时B监听在某个端口。这个时候我们称为“A到B路由可达”。在真实的世界里，这种“路由可达”并不总是一个容易的事情，比如在该例子中，从咖啡店的WIFI网络到办公室桌面电脑，往往是“路由不可达”的。ZTM的核心功能之一就是解决这个“路由不可达”但仍然需要“互相访问”的问题，也就是ZTM Tunnel。
+
+在上图的配置中，首先我们给Tunnel一个名字，配置在Metadata中，这个例子中是“office-rdp”，Protocol 我们选择TCP。
+
+接下来我们配置Inbound。在一个ZTM网络中，任意两个EndPoint都是可以使用Tunnel互通的。比如在我们的例子里，在咖啡厅网络中的Macair可以访问办公室里windows桌面电脑；反过来，办公室的windows桌面电脑也可以访问随身携带在咖啡厅使用的Macair。当有更多设备接入同一个ZTM网络时，我们可以使用Tunnel在任意两个设备之间建立Tunnel实现连接。但是，在同一个ZTM中的任意两个设备，如果没有Tunnel就是无法通讯的。我们必须明确的在两个设备之间建立Tunnel并配置正确的访问权限才能通讯，这样做具有更好的安全特性，也是ZTM中ZT（Zero Trust）概念的体现。对于一个从A到B的Tunnel，我们称A为"Inbound"，B为"Outbound"。把Tunnel想象成一个水管，水在里边可以单向流动，那么水流入的一端就是Inbound，水流出的一端就是Outbound。
+
+在我们的例子中，Mac这端就是Inbound，Windows这端就是Outbound。所以我们在配置中，Inbound的EndPoint，我们选择"Caishu-macair"；Outbound的Endpoint我们选择"win"。
+
+接下来我们配置Inbound的Listens，这里是"IP:Port, IP:Port"格式，我们可以配置一个"IP:Port"就是"127.0.0.1:3390"，注意这里的IP需要是Macair这端存在的IP，通常我们用127.0.0.1或者0.0.0.0。使用127.0.0.1是更安全的，这样Macair之外的电脑是无法连接上来的。3390这个端口是我们随便选择的，只要是本地没有使用的端口就可以。并且多数情况下我们选择1024以上的端口，因为低于1024的端口需要特权才能监听。
+
+同样我们配置Oubount的Targets参数，这个参数描述了提供RDP服务的IP和端口，在我们的例子中就是win上的3389端口。
+
+接下来我们配置Allowed Exits和Allowed Entrances。这两个参数可以不配置，在配置的情况下，这两个参数约束了能够连接到Tunnel的EP。配置在Allowed Exists中的EP，是Tunnel允许的出口，这里我们配置的是"win"，也就是这个来自Caishu-macair的Tunnel只能从win出去。在Outbound侧，Allowed Entrances表示只有来自Caishu-macair的Tunnel才能连接到win上。可能会好奇：既然一个Tunnel已经是明确配置了从Caishu-macair到win，为什么还需要限制两端呢？这是因为我们可以在一个Tunnel上配置多个Inbound和多个Outbound的场景。假如除了Macair需要访问这个win的RDP，我还有一个thinkpad也需要访问这个win RDP，此时我可以配置两个EP。同样，在Outbound侧，也可以配置不止一个，比如除了办公室的win RDP，还有另外一个备用电脑win-backup RDP，此时就可以配置多个Outbound。多个Outbound在办公环境并不常见，但是在服务器环境是非常常见的，通常需要不止一个服务提供者，用来构建高可用和灾备方案。这两个配置项看起来有点复杂，所以对于常用的场景，只要留着他们不做任何配置就可以了，虽然这样有一点不符合"最小访问原则"。
+
+到这里，Tunnel的配置就完成了，点击Inbound和Outbound上的对号图标，并保存。结果如下图：
 
 ![13](https://github.com/user-attachments/assets/1a93889f-22bb-4c40-90de-091ec498d526)
 
