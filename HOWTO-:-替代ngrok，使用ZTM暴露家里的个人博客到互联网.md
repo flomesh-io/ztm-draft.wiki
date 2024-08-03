@@ -99,7 +99,7 @@ wordpress (local)  root  15.222.249.119  36932  Online
 在Hub的EC2主机上执行：
 
 ~~~bash
-ubuntu@ip-172-31-18-226:~$ ztm tunnel open in tcp/blog --listen 80
+ubuntu@ip-172-31-18-226:~$ ztm tunnel open in tcp/blog --listen 0.0.0.0:80
 ubuntu@ip-172-31-18-226:~$ ztm ep wordpress tunnel open out tcp/blog --target 127.0.0.1:80
 ~~~
 
