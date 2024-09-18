@@ -81,7 +81,7 @@ a.jar       missing  74384901  Tue Sep 17 13:53:41 2024  1        -
 ubuntu@ip-172-31-11-117:~$ ztm cloud download /users/root/a.jar
 ubuntu@ip-172-31-11-117:~$ ztm cloud ls /users/root/
 NAME        STATE   SIZE      DATE                      SOURCES  SHARED
-a.jar       synced  74384901  Tue Sep 17 13:53:41 2024  0        -
+a.jar       synced  74384901  Tue Sep 17 13:53:41 2024  2        -
 ~~~
 
 下载成功后，STATE变成了synced。此时文件被保存到了~/ztmCloud/目录中，因为我们用systemctl start ztm-agent命令启动，该命令运行在root用户下，因此文件被保存到了/root/ztmCloud 下。
@@ -91,7 +91,7 @@ total 71M
 -rw-r--r-- 1 root root 71M Sep 17 13:53 a.jar
 ~~~
 
-到这里，我们就完成了文件共享和下载的演示。我再进一步看看cloud app的能力。
+到这里，我们就完成了文件共享和下载的演示。再进一步看看cloud app的能力。
 
 ## 在macOS查看文件
 
