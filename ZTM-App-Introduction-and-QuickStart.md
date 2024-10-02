@@ -66,3 +66,42 @@ root@ip-172-31-29-4:~# cat ~/.ztm/ztm-permit.json
 3. ztm-app ，是一个图形界面安装包，在MacOS上熟悉 dmg 安装的可以用这个模式。同样，安装介质也在release的下载页面。我们正在把dmg的安装包上架到App Store，需要一些流程和时间
 
 在这个例子中，我采用的是第二种办法，使用brew 安装，过程非常简单：
+~~~bash
+caishu@caishu-macair4 ztm % brew search ztm
+==> Formulae
+flomesh-io/ztm/ztm                    zim                                   mtm                                   dtm
+
+==> Casks
+utm
+caishu@caishu-macair4 ztm % brew install ztm
+==> Downloading https://formulae.brew.sh/api/formula.jws.json
+################################################################################################################################################# 100.0%
+==> Downloading https://formulae.brew.sh/api/cask.jws.json
+################################################################################################################################################# 100.0%
+==> Fetching flomesh-io/ztm/ztm
+==> Downloading https://github.com/flomesh-io/homebrew-ztm/releases/download/ztm-0.3.0/ztm-0.3.0.arm64_sonoma.bottle.tar.gz
+################################################################################################################################################# 100.0%
+==> Installing ztm from flomesh-io/ztm
+==> Pouring ztm-0.3.0.arm64_sonoma.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/ztm/0.3.0: 6 files, 22.7MB
+==> Running `brew cleanup ztm`...
+Disable this behaviour by setting HOMEBREW_NO_INSTALL_CLEANUP.
+Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
+Removing: /Users/caishu/Library/Caches/Homebrew/ztm--0.2.0.arm64_sonoma.bottle.tar.gz... (9.8MB)
+~~~
+
+然后启动ztm agent:
+~~~bash
+caishu@caishu-macair4 ztm % ztm run agent
+2024-10-02 10:26:21.786 [INF] [listener] Listening on TCP port 7777 at 127.0.0.1
+~~~
+
+然后在浏览器打开 http://127.0.0.1:7777/ 就可以使用GUI访问ZTM App了：
+![6](https://github.com/user-attachments/assets/0a758acf-f429-46c6-af65-3dd3bee62a57)
+
+在ZTM App里边，所有的操作都可以通过GUI方式或者CLI方式进行，喜欢CLI模式的用户可以尝试在另一个term窗口中执行如下命令：
+~~~bash
+caishu@caishu-macair4 ztm % ztm get mesh
+NAME      JOINED AS   USER  HUBS                STATUS
+~~~
+ ***在这个教程里，我们会为每一个通过GUI进行的操作，介绍对等的CLI命令。但是对于用户来说，只要使用GUI或者CLI中的一种操作就可以***
