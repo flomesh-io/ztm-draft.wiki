@@ -190,6 +190,23 @@ sample.MP4  synced  2186317  Sun Sep 29 06:56:32 2024  1        -
 
 ![24](https://github.com/user-attachments/assets/a07e6280-f72d-4b6a-8dc1-82dbcb32ffe6)
 
+ ***使用CLI下载文件***
+ios没有提供term，所以我们使用一个Linux节点连接到ZTM Hub上，并使用CLI下载共享的这个 sample.mp4，参考过程如下：
+~~~bash
+root@ip-172-31-17-110:~# ztm cloud ls /users/root
+NAME        STATE    SIZE     DATE                      SOURCES  SHARED
+sample.MP4  missing  2186317  Sat Sep 28 22:56:32 2024  2        -
+root@ip-172-31-17-110:~# ztm cloud download /users/root/sample.MP4
+root@ip-172-31-17-110:~# ztm cloud download --list
+PATH                    SIZE     SPEED        PROGRESS  ERROR
+/users/root/sample.MP4  2186317  221.125KB/s  50%       -
+root@ip-172-31-17-110:~# ztm cloud ls /users/root/
+NAME        STATE   SIZE     DATE                      SOURCES  SHARED
+sample.MP4  synced  2186317  Sat Sep 28 22:56:32 2024  3        -
+~~~
+
+在最后的输出中可以看到 SOURCES 是 "3"，这表示 sample.mp4 文件在三个节点上有拷贝，分别是MacOS 、iPhone/iOS 、Linux。
+
 ## 总结
 
 在这个例子中，我们完整的涵盖了从aws marketplace运行一个ZTM Hub的云主机；然后在MacOS和iPhone分别安装了ZTM App，并加入ZTM Hub；最后从MacOS上使用Cloud Mini-App共享文件，并在iPhone上下载了该文件。
