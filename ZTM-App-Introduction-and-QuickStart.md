@@ -153,3 +153,20 @@ caishu@caishu-macair4 ztm % ztm cloud ls /users/root
 NAME        STATE   SIZE     DATE                      SOURCES  SHARED
 sample.MP4  synced  2186317  Sun Sep 29 06:56:32 2024  1        -
 ~~~
+
+## 第三步：安装 ios ZTM App 并从MacOS 下载sample.mp4
+
+目前的iOS版本ZTM App还是在TestFlight上进行内测，很快就会在App Store正式上架。如下我们演示从TestFlight上安装ZTM App、连接到ZTM Hub并从MacOS下载文件。
+
+1. 打开TestFlight，可以看到 ZTM App 的安装选项，点击"安装"即可:
+
+![14](https://github.com/user-attachments/assets/fa83f18a-81cb-4c28-818b-879b74e3e3a6)
+
+2. 安装后打开ZTM App。第一次运行的时候会申请权限，其中的"定位"权限并不实际使用位置信息，而是为了保持应用后台运行。和MacOS版本的ZTM App类似，第一步是"Join Mesh":
+
+![15](https://github.com/user-attachments/assets/1f968102-ace6-4c1f-b69b-3189b8cf0db3)
+
+![16](https://github.com/user-attachments/assets/196762a0-72d7-4ce6-aa36-a37ab803153c)
+
+![17](https://github.com/user-attachments/assets/64813316-eeac-4196-96d3-9bb86bf38107)
+
