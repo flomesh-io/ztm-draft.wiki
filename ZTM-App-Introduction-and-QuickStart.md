@@ -120,3 +120,11 @@ NAME      JOINED AS   USER  HUBS                STATUS
 ~~~bash
 ztm join ztm-demo --as cai-macair --permit ztm-permit.json
 ~~~
+
+### 在MacOS共享文件
+
+ZTM App里边内置了若干的Mini-App，其中一个叫做Cloud的Mini-App可以在ZTM的设备之间共享文件。
+
+在浏览器的Web控制台中，点击左侧的"App"菜单，然后点击"Cloud"：
+
+
