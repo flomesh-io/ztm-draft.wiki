@@ -115,3 +115,8 @@ NAME      JOINED AS   USER  HUBS                STATUS
 点击"OK"，点击"保存"后，就可以在控制台看到已经连接到了ZTM Hub。
 
 ![8](https://github.com/user-attachments/assets/72dd1b25-cc21-4345-81f2-6ae9ffa89016)
+
+ ***使用CLI可以用如下命令连接到一个ZTM Hub，和如上的GUI操作是等效的***
+~~~bash
+ztm join ztm-demo --as cai-macair --permit ztm-permit.json
+~~~
