@@ -191,6 +191,7 @@ sample.MP4  synced  2186317  Sun Sep 29 06:56:32 2024  1        -
 ![24](https://github.com/user-attachments/assets/a07e6280-f72d-4b6a-8dc1-82dbcb32ffe6)
 
  ***使用CLI下载文件***
+
 ios没有提供term，所以我们使用一个Linux节点连接到ZTM Hub上，并使用CLI下载共享的这个 sample.mp4，参考过程如下：
 ~~~bash
 root@ip-172-31-17-110:~# ztm cloud ls /users/root
