@@ -170,3 +170,28 @@ sample.MP4  synced  2186317  Sun Sep 29 06:56:32 2024  1        -
 
 ![17](https://github.com/user-attachments/assets/64813316-eeac-4196-96d3-9bb86bf38107)
 
+3. 在确认连接到ZTM Hub后，从底部菜单"Apps"选择"Cloud"。并依次点击 users 和 root 目录，最后我们可以看到 samples.mp4 并且状态是 missing ，表示这个文件在iPhone上还没有下载：
+
+![18](https://github.com/user-attachments/assets/ba5c1459-a504-4c68-9560-0ea78de06296)
+
+![19](https://github.com/user-attachments/assets/9ae6c002-8781-42b1-aa9e-3d379fdd81a7)
+
+![20](https://github.com/user-attachments/assets/2ea390b5-9c05-4d47-a2b3-5e3558615987)
+
+![21](https://github.com/user-attachments/assets/07513482-cec4-4cd3-a06a-60a828474191)
+
+4. 点击 sample.mp4 文件，在弹出菜单中选择"Download"，可以看到 download 的进度条；很快下载完毕，可以看到 sample.mp4 状态已经不再是 missing 了，表示这个文件已经下载到本地了：
+
+![22](https://github.com/user-attachments/assets/e81094b9-f0a3-4ec6-adfa-d3f49d97868a)
+
+![23](https://github.com/user-attachments/assets/0806213b-efe3-4c54-8081-138126523c36)
+
+5. 在 iPhone 的文件浏览器里，可以在"My iPhone"中看到"ztm"文件夹，在其中的 ztmCloud/users/root 目录中可以看到从MacOS下载的 sample.mp4 文件：
+
+![24](https://github.com/user-attachments/assets/a07e6280-f72d-4b6a-8dc1-82dbcb32ffe6)
+
+## 总结
+
+在这个例子中，我们完整的涵盖了从aws marketplace运行一个ZTM Hub的云主机；然后在MacOS和iPhone分别安装了ZTM App，并加入ZTM Hub；最后从MacOS上使用Cloud Mini-App共享文件，并在iPhone上下载了该文件。
+
+ZTM 提供了基础的去中心化网络能力，在这个网络之上，开发者可以通过Mini-App实现应用层的功能。ZTM App内置了若干个Mini-App，其中的Cloud Mini-App实现了在不同的终端上共享文件的能力。ZTM App可以运行在几乎所有的终端平台上，包括ios、macos、Linux、Windows、Andriod等，因此开发者可以快速的在ZTM之上构建自己的去中心化、适配各种终端的应用，而无需依赖特定的网络条件，ZTM提供了所有必要的基础设施，包括去中心化网络。
