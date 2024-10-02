@@ -129,3 +129,15 @@ ZTM App里边内置了若干的Mini-App，其中一个叫做Cloud的Mini-App可�
 
 ![9](https://github.com/user-attachments/assets/f3d72212-4c89-43da-9b27-d848990602c7)
 
+拷贝一个文件到 ***~/ztmCloud/users/root/** 目录中，然后在浏览器控制台中以此点击"users"和"root"，就可以看到拷贝进去的文件：
+
+![10](https://github.com/user-attachments/assets/78d2ec91-2828-4958-ad99-932aab2a9b9e)
+
+![11](https://github.com/user-attachments/assets/9cf36c46-caa5-4eae-a323-d31f8bc9579d)
+
+![12](https://github.com/user-attachments/assets/7384d85c-9337-41f8-8c16-19a7c70a459b)
+
+可以看到拷贝过去的 demo.mp4 文件状态显示是"New"。鼠标右键点击 demo.mp4 文件，然后选择"Upload"。需要注意的是，文件本身并没有被上传，仍然在MacOS本地；但是文件的元数据，比如文件名、尺寸、hash值等被上传到ZTM Hub，这样其他的ZTM客户端才能"看到"这个文件。Upload 完成后，可以看到状态已经不再是"New"了。
+
+![13](https://github.com/user-attachments/assets/a9b9ff89-7867-440f-992f-dc6ec6f04c56)
+
