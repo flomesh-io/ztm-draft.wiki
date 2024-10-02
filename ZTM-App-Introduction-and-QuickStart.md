@@ -137,18 +137,18 @@ ZTM App里边内置了若干的Mini-App，其中一个叫做Cloud的Mini-App可�
 
 ![12](https://github.com/user-attachments/assets/7384d85c-9337-41f8-8c16-19a7c70a459b)
 
-可以看到拷贝过去的 demo.mp4 文件状态显示是"New"。鼠标右键点击 demo.mp4 文件，然后选择"Upload"。需要注意的是，文件本身并没有被上传，仍然在MacOS本地；但是文件的元数据，比如文件名、尺寸、hash值等被上传到ZTM Hub，这样其他的ZTM客户端才能"看到"这个文件。Upload 完成后，可以看到状态已经不再是"New"了。
+可以看到拷贝过去的 sample.mp4 文件状态显示是"New"。鼠标右键点击 sample.mp4 文件，然后选择"Upload"。需要注意的是，文件本身并没有被上传，仍然在MacOS本地；但是文件的元数据，比如文件名、尺寸、hash值等被上传到ZTM Hub，这样其他的ZTM客户端才能"看到"这个文件。Upload 完成后，可以看到状态已经不再是"New"了。
 
 ![13](https://github.com/user-attachments/assets/a9b9ff89-7867-440f-992f-dc6ec6f04c56)
 
-到这里，文件 demo.mp4 就完成了"共享"，稍后演示在iphone上下载这个文件。刚才的这些操作，在CLI模式可以按照如下方式操作，和GUI操作是等效的：
+到这里，文件 sample.mp4 就完成了"共享"，稍后演示在iphone上下载这个文件。刚才的这些操作，在CLI模式可以按照如下方式操作，和GUI操作是等效的：
 ~~~bash
-caishu@caishu-macair4 ztm % cp ~/Downloads/demo.mp4 ~/ztmCloud/users/root/
+caishu@caishu-macair4 ztm % cp ~/Downloads/sample.mp4 ~/ztmCloud/users/root/
 caishu@caishu-macair4 ztm % ztm cloud ls /users/root
 NAME        STATE   SIZE     DATE                      SOURCES  SHARED
 sample.MP4  new     2186317  Sun Sep 29 06:56:32 2024  1        -
-caishu@caishu-macair4 ztm % ztm cloud upload /users/root/demo.mp4
-File uploaded: /users/root/demo.mp4
+caishu@caishu-macair4 ztm % ztm cloud upload /users/root/sample.mp4
+File uploaded: /users/root/sample.mp4
 caishu@caishu-macair4 ztm % ztm cloud ls /users/root
 NAME        STATE   SIZE     DATE                      SOURCES  SHARED
 sample.MP4  synced  2186317  Sun Sep 29 06:56:32 2024  1        -
