@@ -60,7 +60,8 @@ root@ip-172-31-29-4:~# cat ~/.ztm/ztm-permit.json
 
 ## 第二步：安装MacOS ZTM App
 
-目前我们提供3种安装介质和模式：
+### 安装ZTM App 
+ZTM提供3种安装介质和模式：
 1. ztm-aio (all-in-one)，这是一个命令行可执行文件。从ztm release 页面就可以现在，比如我下载的是这个 https://github.com/flomesh-io/ztm/releases/download/v0.3.0/ztm-aio-v0.3.0-macos-arm64.tar.gz 。对于熟悉Unix/Linux 命令行操作的用户，这个安装包提供了和Linux一样的操作体验
 2. brew 安装包。MacOS上用户，如果熟悉brew，可以用 brew install flomesh-io/ztm/ztm 命令来安装ztm
 3. ztm-app ，是一个图形界面安装包，在MacOS上熟悉 dmg 安装的可以用这个模式。同样，安装介质也在release的下载页面。我们正在把dmg的安装包上架到App Store，需要一些流程和时间
@@ -90,13 +91,14 @@ Hide these hints with HOMEBREW_NO_ENV_HINTS (see `man brew`).
 Removing: /Users/caishu/Library/Caches/Homebrew/ztm--0.2.0.arm64_sonoma.bottle.tar.gz... (9.8MB)
 ~~~
 
-然后启动ztm agent:
+### 启动ZTM App(Aka 'ztm agent')
 ~~~bash
 caishu@caishu-macair4 ztm % ztm run agent
 2024-10-02 10:26:21.786 [INF] [listener] Listening on TCP port 7777 at 127.0.0.1
 ~~~
 
-然后在浏览器打开 http://127.0.0.1:7777/ 就可以使用GUI访问ZTM App了：
+### 打开GUI控制台 
+在浏览器打开 http://127.0.0.1:7777/ 就可以使用GUI访问ZTM App了：
 ![6](https://github.com/user-attachments/assets/0a758acf-f429-46c6-af65-3dd3bee62a57)
 
 在ZTM App里边，所有的操作都可以通过GUI方式或者CLI方式进行，喜欢CLI模式的用户可以尝试在另一个term窗口中执行如下命令：
@@ -105,3 +107,11 @@ caishu@caishu-macair4 ztm % ztm get mesh
 NAME      JOINED AS   USER  HUBS                STATUS
 ~~~
  ***在这个教程里，我们会为每一个通过GUI进行的操作，介绍对等的CLI命令。但是对于用户来说，只要使用GUI或者CLI中的一种操作就可以***
+
+### 连接到ZTM Hub
+在浏览器的控制台中点击"Join Mesh"，然后输入mesh的名字和当前agent的名字（这两个名字都可以用随意起的名字），在"Permit"的地方点击铅笔图标输入在部署ZTM Hub时记录的permit的json内容就可以。
+![7](https://github.com/user-attachments/assets/77553584-a424-4a7e-b238-e43dba25ddfe)
+
+点击"OK"，点击"保存"后，就可以在控制台看到已经连接到了ZTM Hub。
+
+![8](https://github.com/user-attachments/assets/72dd1b25-cc21-4345-81f2-6ae9ffa89016)
