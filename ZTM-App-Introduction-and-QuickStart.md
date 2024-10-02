@@ -127,4 +127,5 @@ ZTM App里边内置了若干的Mini-App，其中一个叫做Cloud的Mini-App可�
 
 在浏览器的Web控制台中，点击左侧的"App"菜单，然后点击"Cloud"：
 
+![9](https://github.com/user-attachments/assets/f3d72212-4c89-43da-9b27-d848990602c7)
 
