@@ -1,4 +1,4 @@
-ZTM通过内置的 Cloud Mini-App 可以是现在不同的设备间同步文件。在练习这个功能前，可以先练习这个[共享文件教程](https://github.com/flomesh-io/ztm-draft/wiki/HOWTO-:-使用ztm共享文件) 。
+ZTM通过内置的 Cloud Mini-App 可以实现在不同的设备间同步文件。在练习这个功能前，可以先练习这个[共享文件教程](https://github.com/flomesh-io/ztm-draft/wiki/HOWTO-:-使用ztm共享文件) 。
 
 1. 登陆ZTM App控制台
 
