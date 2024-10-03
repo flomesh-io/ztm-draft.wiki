@@ -37,7 +37,7 @@ ZTM通过内置的 Cloud Mini-App 可以实现在不同的设备间同步文件�
 
 ![7](https://github.com/user-attachments/assets/2dcec3d5-3f79-4a44-a61f-cc7e89398143)
 
- ***对于如上的同步设置，在CLI也可以用 "ztm cloud mirror" 命令进行配置，比如：
+ ***对于如上的同步设置，在CLI也可以用 "ztm cloud mirror" 命令进行配置***，比如：
 
 ~~~bash
 caishu@caishu-macair4 ztm % ztm cloud mirror /users/root --download
